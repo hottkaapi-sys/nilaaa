@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nila 🌙</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* 🌙 MOONLIT BACKGROUND */
+body{
+  margin:0;
+  background: radial-gradient(circle at top, #eef3ff 0%, #fff6f9 55%, #ffffff 100%);
+  font-family:'Inter', sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+  color:#2a2a2a;
+}
+
+/* 🌕 Moon Glow */
+.moon{
+  position:fixed;
+  top:-80px;
+  right:-80px;
+  width:260px;
+  height:260px;
+  background:radial-gradient(circle, #ffffff 0%, #f1f5ff 40%, transparent 70%);
+  border-radius:50%;
+  filter:blur(2px);
+  animation:moonGlow 6s ease-in-out infinite;
+  z-index:-1;
+}
+@keyframes moonGlow{
+  0%,100%{opacity:0.6; transform:scale(1);}
+  50%{opacity:0.9; transform:scale(1.05);}
+}
+
+/* ✨ Stars */
+.star{
+  position:fixed;
+  width:2px;
+  height:2px;
+  background:white;
+  opacity:0.6;
+  animation:twinkle 4s infinite ease-in-out;
+}
+@keyframes twinkle{
+  0%,100%{opacity:0.3;}
+  50%{opacity:0.9;}
+}
+
+/* Sections */
+section{
+  min-height:100vh;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:24px;
+}
+section.active{display:flex;}
+
+/* Text */
+h1{
+  font-family:'DM Serif Display', serif;
+  font-size:clamp(36px,9vw,48px);
+  color:#ff4d6d;
+  margin-bottom:16px;
+}
+p{
+  font-size:clamp(18px,5vw,22px);
+  max-width:720px;
+  line-height:1.75;
+}
+
+/* Buttons */
+button{
+  margin-top:34px;
+  padding:16px 36px;
+  font-size:18px;
+  border-radius:40px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(255,77,109,0.3);
+}
+
+/* Hint */
+.hint{
+  margin-top:16px;
+  font-size:15px;
+  opacity:0.6;
+}
+
+/* 💖 Hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation:floatHeart 7s linear infinite;
+  opacity:0.7;
+}
+@keyframes floatHeart{
+  0%{transform:translateY(0) scale(1);}
+  100%{transform:translateY(-120vh) scale(1.4); opacity:0;}
+}
+
+/* Typing Cursor */
+.cursor::after{
+  content:"|";
+  animation:blink 1s infinite;
+}
+@keyframes blink{
+  0%,50%,100%{opacity:1;}
+  25%,75%{opacity:0;}
+}
+
+/* Candle */
+.candle{
+  font-size:64px;
+  margin-top:20px;
+  cursor:pointer;
+}
+.fadeOut{
+  animation:fade 1.2s forwards;
+}
+@keyframes fade{
+  to{opacity:0; transform:scale(0.7);}
+}
+
+/* Counter */
+.counter{
+  margin-top:24px;
+  font-size:16px;
+  opacity:0.75;
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgm" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🌙 SECTION 1 -->
+<section id="s1" class="active">
+  <h1 class="cursor" id="t1"></h1>
+  <p class="cursor" id="t2"></p>
+  <button onclick="next(2)">Touch here 🌸</button>
+  <div class="hint">slowly…</div>
+</section>
+
+<!-- 🌙 SECTION 2 -->
+<section id="s2">
+  <p class="cursor" id="t3"></p>
+  <button onclick="next(3)">Look down 👇</button>
+  <div class="hint">don’t rush</div>
+</section>
+
+<!-- 🌙 SECTION 3 -->
+<section id="s3">
+  <p class="cursor" id="t4"></p>
+  <button onclick="next(4)">One last touch 💖</button>
+</section>
+
+<!-- 🌙 FINAL SECTION -->
+<section id="s4">
+  <h1>Happy Birthday, Nila 🌙</h1>
+
+  <p>
+    This is your <b>22nd birthday</b>,  
+    and your <b>third birthday with me</b>.<br><br>
+
+    What we have now feels rare.  
+    Quiet understanding.  
+    Effortless comfort.<br><br>
+
+    Being with you feels like rest.  
+    Like peace.  
+    Like home.
+  </p>
+
+  <div class="candle" id="candle">🕯️</div>
+  <div class="hint">tap the candle & make a wish</div>
+
+  <div class="counter">
+    We’ve been together for <b>736 days</b> 🤍
+  </div>
+</section>
+
+<script>
+/* 🎵 MUSIC */
+const bgm=document.getElementById("bgm");
+let started=false;
+document.addEventListener("click",()=>{
+  if(!started){bgm.play();started=true;}
+},{once:true});
+
+/* NAV + 📳 */
+function next(n){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById("s"+n).classList.add("active");
+  if(n===4 && navigator.vibrate){navigator.vibrate([200,120,200]);}
+}
+
+/* TYPING */
+function type(id,text,speed){
+  let i=0,el=document.getElementById(id);
+  el.innerHTML="";
+  const t=setInterval(()=>{
+    el.innerHTML+=text.charAt(i);
+    i++;
+    if(i>=text.length)clearInterval(t);
+  },speed);
+}
+
+type("t1","Hey you 🌙",45);
+setTimeout(()=>type("t2","I made this to slow the world down… just for you",34),600);
+setTimeout(()=>type("t3","With you, I don’t need to explain myself. I just exist.",30),1400);
+setTimeout(()=>type("t4","This is our third year together… and I’m grateful for every step.",32),2600);
+
+/* 💖 Hearts */
+function heart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(5+Math.random()*3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+}
+setInterval(heart,700);
+
+/* ✨ Stars */
+for(let i=0;i<40;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  s.style.top=Math.random()*100+"vh";
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDelay=Math.random()*4+"s";
+  document.body.appendChild(s);
+}
+
+/* 🕯️ Candle interaction */
+document.getElementById("candle").onclick=function(){
+  this.classList.add("fadeOut");
+};
+</script>
+
+</body>
+</html>
